@@ -17,7 +17,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{$env.GITHUB_TOKEN}}"
+              "value": "={{'Bearer ' + $env.GITHUB_TOKEN}}"
             }
           ]
         }
@@ -36,7 +36,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{$env.GITHUB_TOKEN}}"
+              "value": "={{'Bearer ' + $env.GITHUB_TOKEN}}"
             }
           ]
         }
@@ -86,7 +86,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{$env.OPENROUTER_API_KEY}}"
+              "value": "={{'Bearer ' + $env.OPENROUTER_API_KEY}}"
             },
             {
               "name": "Content-Type",
@@ -96,7 +96,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"model\": \"openai/gpt-3.5-turbo\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a short personalized sales pitch for this developer: {{$node[\"Get User Details\"].json[\"login\"]}}\"\n    }\n  ]\n}"
+        "jsonBody": "={\n  \"model\": \"openai/gpt-3.5-turbo\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a short personalized sales pitch for developer {{$node[\\\"Get User Details\\\"].json[\\\"login\\\"]}}\"\n    }\n  ]\n}"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
@@ -107,7 +107,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={\n  \"username\": \"{{$node[\"Get User Details\"].json[\"login\"]}}\",\n  \"profile\": \"{{$node[\"Get User Details\"].json[\"html_url\"]}}\",\n  \"pitch\": \"{{$json[\"choices\"][0][\"message\"][\"content\"]}}\",\n  \"final_message\": \"🚀 Developer: {{$node[\"Get User Details\"].json[\"login\"]}}\\n\\n🔗 {{$node[\"Get User Details\"].json[\"html_url\"]}}\\n\\n💬 Pitch:\\n{{$json[\"choices\"][0][\"message\"][\"content\"]}}\"\n}"
+        "jsonOutput": "={\n  \"username\": \"{{$node[\\\"Get User Details\\\"].json[\\\"login\\\"]}}\",\n  \"profile\": \"{{$node[\\\"Get User Details\\\"].json[\\\"html_url\\\"]}}\",\n  \"pitch\": \"{{$json[\\\"choices\\\"][0][\\\"message\\\"][\\\"content\\\"]}}\"\n}"
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3,
@@ -121,7 +121,7 @@
         "url": "={{$env.SLACK_WEBHOOK_URL}}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"text\": \"*🚀 Developer:* {{$json.username}}\\n🔗 {{$json.profile}}\\n\\n*💬 Pitch:*\\n{{$json.pitch}}\"\n}"
+        "jsonBody": "={\n  \"text\": \"🚀 Developer: {{$json.username}}\\n🔗 {{$json.profile}}\\n\\n💬 {{$json.pitch}}\"\n}"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
